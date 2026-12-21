@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="나만의 10종 AI 팀 역할 분담표 — 누구나 따라 할 수 있는 무료·유료 AI 협업 가이드. 출처 @ai_new_0903" />
+<meta property="og:title" content="나만의 10종 AI 팀 역할 분담표" />
+<meta property="og:description" content="누구나 따라 할 수 있는 무료·유료 AI 협업 가이드 · 출처 @ai_new_0903" />
+<meta property="og:type" content="article" />
+<title>나만의 10종 AI 팀 역할 분담표</title>
+<style>
+  :root {
+    --bg: #eef1f5;
+    --bg-grid: rgba(24, 95, 181, 0.055);
+    --panel: #ffffff;
+    --panel-2: #f6f9fc;
+    --panel-3: #eef3f8;
+    --line: #d9e1e9;
+    --line-2: #c2ccd7;
+    --ink: #0e1822;
+    --ink-2: #43525f;
+    --ink-3: #5f6e7e;
+    --amber: #8f5600;
+    --amber-2: #d88900;
+    --amber-bg: #fff3dc;
+    --green: #0a6f4d;
+    --green-bg: #dff5ea;
+    --blue: #185fb5;
+    --blue-bg: #e4eefb;
+    --gray-bg: #eceff3;
+    --muse: #a2461f;
+    --vooy: #156b96;
+    --gpt: #0a6f54;
+    --gem: #5546c2;
+    --claude: #7d5227;
+    --click: #395f8a;
+    --green-line: rgba(10, 111, 77, 0.28);
+    --amber-line: rgba(143, 86, 0, 0.3);
+    --blue-line: rgba(24, 95, 181, 0.28);
+    --shadow: 0 1px 2px rgba(16, 32, 48, 0.05), 0 10px 24px -18px rgba(16, 32, 48, 0.45);
+    --f-big: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    --f-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    --f-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+    --f-cond: "Arial Narrow", "Roboto Condensed", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070b10;
+      --bg-grid: rgba(90, 168, 255, 0.06);
+      --panel: #0e151d;
+      --panel-2: #121b24;
+      --panel-3: #18222d;
+      --line: #1e2a36;
+      --line-2: #2c3b4a;
+      --ink: #e8f0f8;
+      --ink-2: #a9bbcc;
+      --ink-3: #8597aa;
+      --amber: #ffb43d;
+      --amber-2: #ffc463;
+      --amber-bg: rgba(255, 180, 61, 0.13);
+      --green: #3fe0a4;
+      --green-bg: rgba(63, 224, 164, 0.13);
+      --blue: #6cb2ff;
+      --blue-bg: rgba(90, 168, 255, 0.14);
+      --gray-bg: rgba(255, 255, 255, 0.06);
+      --muse: #f08a5d;
+      --vooy: #4fc3f7;
+      --gpt: #34d3a6;
+      --gem: #9b8cf5;
+      --claude: #e0a36e;
+      --click: #7fb4e6;
+      --green-line: rgba(63, 224, 164, 0.3);
+      --amber-line: rgba(255, 180, 61, 0.3);
+      --blue-line: rgba(108, 178, 255, 0.3);
+      --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 16px 34px -22px rgba(0, 0, 0, 0.9);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 100% 30px, 30px 100%;
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  a { -webkit-tap-highlight-color: transparent; }
+  button { font-family: inherit; }
+  .wrap {
+    padding: 16px 14px calc(30px + env(safe-area-inset-bottom));
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* ---------- header ---------- */
+  .hdr { padding: 2px 2px 12px; }
+  .hdr-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  h1 {
+    margin: 0;
+    font-family: var(--f-big); font-weight: 800;
+    font-size: 28px; letter-spacing: -0.03em; line-height: 1.14;
+    overflow-wrap: anywhere;
+  }
+  h1 span { color: var(--amber); }
+  .stamp {
+    flex: none; margin-top: 4px;
+    font-family: var(--f-mono); font-size: 10px; color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px;
+    letter-spacing: 0.04em; background: var(--panel); white-space: nowrap;
+  }
+  .hdr-sub {
+    margin: 7px 0 0;
+    font-size: 13px; color: var(--ink-2); line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .hdr-sub b { color: var(--ink); font-weight: 700; }
+  .hdr-src {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: 10px;
+  }
+  .src-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 11px; box-shadow: var(--shadow); min-height: 32px;
+  }
+  .src-badge b { color: var(--amber); font-family: var(--f-mono); font-weight: 700; letter-spacing: -0.01em; }
+  .src-arrow { color: var(--ink-3); font-size: 10px; }
+  .src-badge:active { background: var(--panel-2); }
+  .src-dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber); flex: none;
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 25px; }
+    .stamp { font-size: 9px; padding: 2px 5px; }
+  }
+
+  /* ---------- lead note ---------- */
+  .lead {
+    display: flex; align-items: flex-start; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 11px; margin: 0 0 10px;
+    box-shadow: var(--shadow);
+  }
+  .tk-label {
+    font-family: var(--f-cond); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--amber); padding-top: 1px; flex: none;
+  }
+  .lead p { margin: 0; min-width: 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; overflow-wrap: anywhere; }
+  .lead b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- kpi ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 10px 10px; min-width: 0; box-shadow: var(--shadow);
+  }
+  .k-label {
+    font-family: var(--f-cond); font-size: 10.5px; letter-spacing: 0.08em;
+    color: var(--ink-2);
+  }
+  .k-value {
+    font-family: var(--f-mono); font-size: 21px; line-height: 1.15;
+    letter-spacing: -0.03em; margin-top: 3px; color: var(--ink);
+  }
+  .k-value .k-unit { font-size: 11px; color: var(--ink-3); margin-left: 2px; letter-spacing: 0; font-family: var(--f-sans); }
+  .k-sub {
+    font-size: 10px; color: var(--ink-3); margin-top: 3px;
+    line-height: 1.35; overflow-wrap: anywhere;
+  }
+
+  /* ---------- panels ---------- */
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .sec-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; min-width: 0; }
+  .idx {
+    font-family: var(--f-mono); font-size: 10px; color: var(--amber);
+    border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 4px; flex: none;
+  }
+  .sec-hd h2 {
+    margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sec-meta {
+    font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3); flex: none;
+    white-space: nowrap;
+  }
+  .sec-note { font-size: 11px; color: var(--ink-3); margin: -5px 0 10px; line-height: 1.5; overflow-wrap: anywhere; }
+
+  /* ---------- tree / org ---------- */
+  .tree { padding-left: 0; }
+  .t-row {
+    display: grid; grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 9px; padding-bottom: 0;
+  }
+  .rail { position: relative; }
+  .rail.branch::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+    margin-left: -1px; background: var(--line-2);
+  }
+  .rail.branch.first::before { top: 15px; }
+  .rail.branch.last::before { bottom: auto; height: 16px; }
+  .dot {
+    position: absolute; left: 50%; top: 10px; width: 11px; height: 11px;
+    margin-left: -5.5px; border-radius: 50%; background: var(--panel);
+    border: 2px solid var(--line-2); z-index: 1;
+  }
+  .dot-boss { border-color: var(--amber); background: var(--amber); box-shadow: 0 0 0 4px var(--amber-bg); }
+  .dot-lead { border-color: var(--amber); background: var(--amber-2); width: 13px; height: 13px; margin-left: -6.5px; top: 9px; box-shadow: 0 0 0 4px var(--amber-bg); }
+
+  .node {
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2);
+    padding: 9px 10px 10px; margin-bottom: 9px; min-width: 0;
+    position: relative; overflow: hidden;
+  }
+  .node-boss { background: linear-gradient(180deg, var(--amber-bg), var(--panel-2) 92%); border-color: var(--amber-line); }
+  .node-lead { border-color: var(--line-2); }
+  .node-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .node-emoji { font-size: 15px; line-height: 1; flex: none; }
+  .node-name {
+    font-size: 13px; font-weight: 700; letter-spacing: -0.01em; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .node-name em { font-style: normal; font-weight: 500; font-size: 11px; color: var(--ink-3); margin-left: 3px; }
+  .node-role { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; overflow-wrap: anywhere; }
+  .node-meta { font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3); margin-top: 4px; overflow-wrap: anywhere; }
+  .pill-you {
+    margin-left: auto; flex: none; font-size: 9.5px; font-weight: 700;
+    padding: 2px 6px; border-radius: 999px; background: var(--amber); color: #fff;
+    white-space: nowrap;
+  }
+  .pill-lead {
+    margin-left: auto; flex: none; font-size: 9.5px; font-weight: 700;
+    padding: 2px 6px; border-radius: 999px; background: var(--panel-3); color: var(--ink-2);
+    white-space: nowrap; border: 1px solid var(--line);
+  }
+
+  .gap-label {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3);
+    padding: 0 0 9px; margin-top: -9px;
+  }
+  .gap-label::after {
+    content: ""; flex: 1; height: 0; border-top: 1px dashed var(--line-2);
+  }
+  .gap-label b { color: var(--ink-2); font-weight: 600; }
+
+  .anodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 0 4px 35px; }
+  @media (max-width: 460px) { .anodes { padding-left: 0; grid-template-columns: minmax(0, 1fr); } }
+  .anode {
+    -webkit-appearance: none; appearance: none; text-align: left; color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2);
+    padding: 9px 10px 9px 12px; min-width: 0; min-height: 44px; cursor: pointer;
+    position: relative; display: block; width: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .anode::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--line-2); border-radius: 10px 0 0 10px;
+  }
+  .anode[data-c="gem"]::before { background: var(--gem); }
+  .anode[data-c="muse"]::before { background: var(--muse); }
+  .anode[data-c="gpt"]::before { background: var(--gpt); }
+  .anode[data-c="notebook"]::before { background: var(--blue); }
+  .anode[data-c="flow"]::before { background: var(--amber-2); }
+  .anode[data-c="perplexity"]::before { background: var(--green); }
+  .anode[data-c="vooy"]::before { background: var(--vooy); }
+  .anode[data-c="claude"]::before { background: var(--claude); }
+  .anode[data-c="click"]::before { background: var(--click); }
+  .anode:active { background: var(--panel-3); }
+  .anode-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .anode-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .anode-name em { font-style: normal; font-weight: 500; font-size: 10.5px; color: var(--ink-3); margin-left: 2px; }
+  .anode-role { display: block; font-size: 11px; color: var(--ink-2); margin-top: 3px; line-height: 1.4; overflow-wrap: anywhere; }
+  .anode-meta { display: block; font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3); margin-top: 3px; overflow-wrap: anywhere; }
+
+  /* ---------- role table ---------- */
+  .rtable { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .rt-head, .rt-row {
+    display: grid;
+    grid-template-columns: 138px 168px 122px minmax(0, 1fr);
+    gap: 10px; padding: 9px 10px; align-items: start;
+  }
+  .rt-head {
+    background: var(--panel-3);
+    font-family: var(--f-cond); font-size: 10.5px; letter-spacing: 0.1em;
+    color: var(--ink-2);
+  }
+  .rt-row { border-top: 1px solid var(--line); background: var(--panel-2); }
+  .rt-row.is-lead { background: linear-gradient(180deg, var(--amber-bg), var(--panel-2) 88%); }
+  .rt-ai { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; }
+  .rt-ai strong { font-weight: 700; min-width: 0; }
+  .rt-ai em { font-style: normal; font-weight: 500; font-size: 10.5px; color: var(--ink-3); margin-left: 2px; }
+  .rt-emoji { font-size: 14px; line-height: 1; flex: none; }
+  .rt-cell { font-size: 11.5px; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+  .rt-cell b { color: var(--ink); font-weight: 600; }
+  .rt-url { color: var(--blue); text-decoration: none; font-family: var(--f-mono); font-size: 10.5px; overflow-wrap: anywhere; }
+  .rt-url:hover { text-decoration: underline; }
+  .rt-url .u-arrow { font-size: 9px; margin-left: 2px; opacity: 0.75; }
+  .rt-tag {
+    display: inline-block; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    background: var(--panel-3); color: var(--ink-2); margin-right: 3px; white-space: nowrap;
+  }
+  .rt-tag.free { color: var(--green); background: var(--green-bg); }
+  .rt-tag.paid { color: var(--amber); background: var(--amber-bg); }
+  .rt-warn { display: block; margin-top: 3px; font-size: 10.5px; color: var(--amber); font-weight: 600; line-height: 1.45; }
+  .rt-note { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-3); line-height: 1.45; }
+
+  @media (max-width: 760px) {
+    .rt-head { display: none; }
+    .rtable { border: 0; border-radius: 0; display: grid; gap: 8px; overflow: visible; }
+    .rt-row {
+      display: flex; flex-direction: column; align-items: stretch;
+      gap: 5px; padding: 10px 11px;
+      border: 1px solid var(--line); border-radius: 10px;
+    }
+    .rt-row:first-of-type { border-top: 1px solid var(--line); }
+    .rt-ai { padding-bottom: 2px; }
+    .rt-cell {
+      display: block; position: relative;
+      padding-left: 58px; min-width: 0; overflow-wrap: anywhere;
+    }
+    .rt-cell::before {
+      content: attr(data-l);
+      position: absolute; left: 0; top: 0; width: 52px;
+      font-family: var(--f-cond); font-size: 10px; letter-spacing: 0.08em;
+      color: var(--ink-3); padding-top: 2px; line-height: 1.5;
+    }
+    .rt-cell:not([data-l]) { padding-left: 0; }
+    .rt-cell:not([data-l])::before { content: none; display: none; }
+    .rt-state.rt-cell {
+      display: flex; flex-direction: row; flex-wrap: wrap;
+      align-items: center; gap: 4px 6px; padding-left: 0;
+    }
+    .rt-state.rt-cell::before { content: none; display: none; }
+  }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .step {
+    position: relative; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel-2); padding: 10px 10px 11px; min-width: 0;
+  }
+  .step.is-final { background: linear-gradient(180deg, var(--amber-bg), var(--panel-2) 90%); border-color: var(--amber-line); }
+  .step-n { font-family: var(--f-mono); font-size: 10px; font-weight: 700; color: var(--amber); }
+  .step-t { font-size: 12.5px; font-weight: 700; margin-top: 2px; letter-spacing: -0.01em; }
+  .step-w { font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3); margin-top: 1px; }
+  .step-d { font-size: 10.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.5; overflow-wrap: anywhere; }
+  .step:not(:last-child)::after {
+    content: "→"; position: absolute; right: -12px; top: 50%; transform: translateY(-50%);
+    width: 14px; text-align: center; font-size: 11px; color: var(--ink-3);
+    background: var(--panel); z-index: 2;
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -11px; transform: translateX(-50%); }
+  }
+
+  /* ---------- rules ---------- */
+  .rules-grid { display: grid; gap: 8px; }
+  @media (min-width: 760px) { .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  .rule {
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2);
+    padding: 10px 11px 11px; min-width: 0;
+  }
+  .rule h3 {
+    margin: 0 0 6px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px;
+  }
+  .rule h3 span {
+    font-family: var(--f-mono); font-size: 9px; font-weight: 500; color: var(--ink-3);
+  }
+  .rule ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .rule li {
+    position: relative; padding-left: 12px; font-size: 11.5px; color: var(--ink-2);
+    line-height: 1.55; overflow-wrap: anywhere;
+  }
+  .rule li::before {
+    content: ""; position: absolute; left: 2px; top: 7px; width: 4px; height: 4px;
+    border-radius: 50%; background: var(--line-2);
+  }
+  .rule li b { color: var(--ink); font-weight: 600; }
+  .rule li code {
+    font-family: var(--f-mono); font-size: 10.5px; background: var(--panel-3);
+    border-radius: 4px; padding: 1px 4px; color: var(--ink); overflow-wrap: anywhere;
+  }
+  .tag-on { color: var(--green); font-weight: 700; }
+  .tag-off { color: var(--ink-3); font-weight: 700; }
+  .tag-warn { color: var(--amber); font-weight: 700; }
+
+  /* ---------- routine strip ---------- */
+  .routine-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 2px;
+  }
+  @media (max-width: 860px) { .routine-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .routine-strip { grid-template-columns: minmax(0, 1fr); } }
+  .routine-item {
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2);
+    padding: 9px 10px 10px; min-width: 0;
+  }
+  .routine-time { font-family: var(--f-mono); font-size: 11px; font-weight: 700; color: var(--amber); }
+  .routine-title { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .routine-desc { display: block; font-size: 10.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; overflow-wrap: anywhere; }
+  .routine-desc b { color: var(--ink); font-weight: 600; }
+  .who-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .who {
+    font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    background: var(--panel-3); color: var(--ink-2); white-space: nowrap;
+  }
+  .who-main { background: var(--amber-bg); color: var(--amber); }
+  .who-gem { background: rgba(85, 70, 194, 0.13); color: var(--gem); }
+  .who-gpt { background: rgba(10, 111, 84, 0.13); color: var(--gpt); }
+  .who-muse { background: rgba(162, 70, 31, 0.13); color: var(--muse); }
+  .who-pplx { background: rgba(10, 111, 77, 0.13); color: var(--green); }
+  .who-flow { background: var(--amber-bg); color: var(--amber); }
+  .who-you { background: var(--blue-bg); color: var(--blue); }
+
+  /* ---------- share / footer ---------- */
+  .share-desc { margin: 0 0 10px; font-size: 12px; color: var(--ink-2); line-height: 1.6; overflow-wrap: anywhere; }
+  .share-desc b { color: var(--ink); font-weight: 600; }
+  .cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    text-decoration: none; color: var(--ink);
+    background: linear-gradient(135deg, var(--amber-bg), var(--panel-2) 78%);
+    border: 1px solid var(--amber-line); border-radius: 12px;
+    padding: 12px 13px; min-height: 56px; box-shadow: var(--shadow);
+  }
+  .cta:active { filter: brightness(0.98); }
+  .cta .txt { min-width: 0; }
+  .cta .t-main { display: block; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .cta .t-sub { display: block; font-size: 10.5px; color: var(--ink-2); margin-top: 2px; overflow-wrap: anywhere; }
+  .cta .goto { flex: none; font-family: var(--f-mono); font-size: 11.5px; font-weight: 700; color: var(--amber); white-space: nowrap; }
+  .copy-btn {
+    -webkit-appearance: none; appearance: none; width: 100%; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px 12px; min-height: 44px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:active { background: var(--panel-3); }
+  .foot-note {
+    margin-top: 12px; text-align: center; font-size: 9.5px; color: var(--ink-3);
+    line-height: 1.6; font-family: var(--f-mono); letter-spacing: 0.02em;
+  }
+  .foot-note a { color: var(--amber); text-decoration: none; font-weight: 700; }
+  .foot-note .fn-line { display: block; }
+
+  /* ---------- wide ---------- */
+  @media (min-width: 700px) {
+    .wrap { padding: 22px 22px calc(36px + env(safe-area-inset-bottom)); }
+    h1 { font-size: 34px; }
+    .hdr-sub { font-size: 14px; }
+    .kpis { gap: 10px; }
+    .k-value { font-size: 25px; }
+    .node-role { font-size: 12px; }
+    .panel { padding: 14px 14px 16px; }
+    .sec-hd h2 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hdr">
+    <div class="hdr-top">
+      <h1>나만의 <span>10종 AI</span><br />팀 역할 분담표</h1>
+      <span class="stamp">v1.0 · 2026.12</span>
+    </div>
+    <p class="hdr-sub">누구나 따라 할 수 있는 <b>무료·유료 AI 협업 가이드</b><br />AI 10종을 한 팀처럼 나눠 쓰는 방법</p>
+    <div class="hdr-src">
+      <a class="src-badge" href="https://www.instagram.com/ai_new_0903/" target="_blank" rel="noopener">
+        <i class="src-dot"></i> 출처 <b>@ai_new_0903</b> <span class="src-arrow">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="lead">
+    <span class="tk-label">TIP</span>
+    <p>10개 AI를 전부 유료로 쓸 필요는 없어요. <b>무료 플랜으로 시작</b>해서 반복해서 쓰는 역할만 유료로 올리면 충분합니다. 요금·기능은 바뀔 수 있으니 각 서비스 공식 안내를 함께 확인하세요.</p>
+  </div>
+
+  <section class="kpis" aria-label="요약">
+    <div class="kpi">
+      <div class="k-label">AI 역할</div>
+      <div class="k-value">10<span class="k-unit">종</span></div>
+      <div class="k-sub">메인 비서 1 + 역할별 AI 9</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">작업 단계</div>
+      <div class="k-value">3<span class="k-unit">단계</span></div>
+      <div class="k-sub">초안 → 1차 검수 → 사람 승인</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">일일 루틴</div>
+      <div class="k-value">4<span class="k-unit">회</span></div>
+      <div class="k-sub">아침 · 점심 · 저녁 · 밤</div>
+    </div>
+  </section>
+
+  <!-- 01 협업 구조 -->
+  <section class="panel" id="sec-flow">
+    <div class="sec-hd">
+      <span class="idx">01</span>
+      <h2>협업 구조도</h2>
+      <span class="sec-meta">사람 → 메인 비서 → AI 9</span>
+    </div>
+
+    <div class="tree">
+      <div class="t-row">
+        <div class="rail"><i class="dot dot-boss"></i></div>
+        <div class="node node-boss">
+          <div class="node-top">
+            <span class="node-emoji">👤</span>
+            <span class="node-name">사람 (나)</span>
+            <span class="pill-you">최종 결정 · 검토</span>
+          </div>
+          <div class="node-role">방향 결정 · 최종 검토 · 승인 — AI 결과물을 읽고 게시·실행을 결정하는 유일한 사람</div>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="rail branch"></div>
+        <div class="gap-label"><b>승인 요청 ↑</b> · 지시 ↓</div>
+      </div>
+
+      <div class="t-row">
+        <div class="rail branch"></div>
+        <div class="node node-lead">
+          <div class="node-top">
+            <span class="node-emoji">🟡</span>
+            <span class="node-name">메인 AI 비서 <em>예: Pickle 등</em></span>
+            <span class="pill-lead">지시 · 1차 검토 · 실행</span>
+          </div>
+          <div class="node-role">브리핑 · 일정 · 메일 · 검수 · 최종 실행 — 역할별 AI에 일을 나눠 주고 결과를 1차 검토한 뒤 사람에게 올립니다</div>
+          <div class="node-meta">모바일 AI 비서 앱 · 무료 플랜부터 시작</div>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="rail branch"></div>
+        <div class="gap-label"><b>지시</b> · 결과 보고</div>
+      </div>
+
+      <div class="t-row">
+        <div class="rail branch last"></div>
+        <div class="anodes" role="group" aria-label="역할별 AI 9">
+          <a class="anode" data-c="gem" href="https://gemini.google.com" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">✨</span><span class="anode-name">제미나이</span></span>
+            <span class="anode-role">정기 예약 · 한글 카드뉴스 · 문서 정리</span>
+            <span class="anode-meta">gemini.google.com · 무료 / AI Pro</span>
+          </a>
+          <a class="anode" data-c="muse" href="https://muse.ai" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">🐱</span><span class="anode-name">뮤즈</span></span>
+            <span class="anode-role">세로 숏폼 · 릴스 영상 초안 제작</span>
+            <span class="anode-meta">muse.ai · 공식 안내 확인</span>
+          </a>
+          <a class="anode" data-c="gpt" href="https://chatgpt.com" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">💬</span><span class="anode-name">ChatGPT</span></span>
+            <span class="anode-role">기획 · 아이디어 · 글 초안 · 범용 질의</span>
+            <span class="anode-meta">chatgpt.com · 무료 / Plus</span>
+          </a>
+          <a class="anode" data-c="notebook" href="https://notebook.google.com" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">📓</span><span class="anode-name">Gemini Notebook</span></span>
+            <span class="anode-role">자료·PDF 기반 만화 · 오디오 · 요약 영상</span>
+            <span class="anode-meta">notebook.google.com · 무료 / AI Pro</span>
+          </a>
+          <a class="anode" data-c="flow" href="https://flow.google.com" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">🎬</span><span class="anode-name">Google Flow</span></span>
+            <span class="anode-role">영상·이미지 보조 제작 · 워터마크 표시 주의</span>
+            <span class="anode-meta">flow.google.com · 무료 일일 크레딧 / Pro</span>
+          </a>
+          <a class="anode" data-c="perplexity" href="https://perplexity.ai" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">🔍</span><span class="anode-name">퍼플렉시티</span></span>
+            <span class="anode-role">출처 기반 뉴스 팩트체크 · 리서치</span>
+            <span class="anode-meta">perplexity.ai · 무료 / Pro</span>
+          </a>
+          <a class="anode" data-c="vooy" href="https://vooy.com" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">🫧</span><span class="anode-name">부이</span></span>
+            <span class="anode-role">유튜브 요약 · 1회성 조회 · 단톡방 약속</span>
+            <span class="anode-meta">vooy.com · 공식 안내 확인</span>
+          </a>
+          <a class="anode" data-c="claude" href="https://claude.ai" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">🧠</span><span class="anode-name">클로드</span></span>
+            <span class="anode-role">긴 글 다듬기 · 심층 문서 · PDF 요약</span>
+            <span class="anode-meta">claude.ai · 무료 / Pro</span>
+          </a>
+          <a class="anode" data-c="click" href="https://clickapp.io" target="_blank" rel="noopener">
+            <span class="anode-top"><span class="node-emoji">👆</span><span class="anode-name">클릭 <em>Click</em></span></span>
+            <span class="anode-role">폰 화면 직접 조작('모바일 유즈') 보조</span>
+            <span class="anode-meta">clickapp.io · 안드로이드</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 AI 역할 한눈에 보기 -->
+  <section class="panel" id="sec-roles">
+    <div class="sec-hd">
+      <span class="idx">02</span>
+      <h2>10종 AI 역할 한눈에 보기</h2>
+      <span class="sec-meta">공식 URL · 무료/유료 · 추천 역할</span>
+    </div>
+
+    <div class="rtable" role="table" aria-label="10종 AI 역할 한눈에 보기">
+      <div class="rt-head" role="row">
+        <span role="columnheader">AI</span>
+        <span role="columnheader">공식 URL</span>
+        <span role="columnheader">무료·유료</span>
+        <span role="columnheader">추천 역할</span>
+      </div>
+
+      <div class="rt-row is-lead" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">🟡</span><strong>메인 AI 비서 <em>예: Pickle 등</em></strong></div>
+        <div class="rt-cell" role="cell" data-l="URL">모바일 AI 비서 앱</div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">무료</span>플랜 있음</div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>브리핑 · 일정 · 메일 · 검수 · 최종 실행</b><span class="rt-note">역할별 AI에 지시하고 결과를 모아 1차 검토</span></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">✨</span><strong>제미나이</strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">무료</span><span class="rt-tag paid">AI Pro</span></div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>정기 예약 · 한글 카드뉴스 · 문서 정리</b></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">🐱</span><strong>뮤즈</strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://muse.ai" target="_blank" rel="noopener">muse.ai<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금">공식 안내 확인</div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>세로 숏폼 · 릴스 영상 초안 제작</b></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">💬</span><strong>ChatGPT</strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">무료</span><span class="rt-tag paid">Plus</span></div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>기획 · 아이디어 · 글 초안 · 범용 질의</b></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">📓</span><strong>Gemini Notebook <em>구 NotebookLM</em></strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://notebook.google.com" target="_blank" rel="noopener">notebook.google.com<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">무료</span><span class="rt-tag paid">AI Pro</span></div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>자료·PDF 기반 만화 · 오디오 · 요약 영상</b></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">🎬</span><strong>Google Flow</strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://flow.google.com" target="_blank" rel="noopener">flow.google.com<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">무료 일일 크레딧</span><span class="rt-tag paid">Pro</span></div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>영상·이미지 보조 제작</b><span class="rt-warn">한국 지역은 생성물에 워터마크가 표시됩니다</span></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">🔍</span><strong>퍼플렉시티 <em>Perplexity</em></strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://perplexity.ai" target="_blank" rel="noopener">perplexity.ai<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">무료</span><span class="rt-tag paid">Pro</span></div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>출처 기반 뉴스 팩트체크 · 리서치</b></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">🫧</span><strong>부이 <em>Vooy</em></strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://vooy.com" target="_blank" rel="noopener">vooy.com<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금">공식 안내 확인</div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>유튜브 요약 · 1회성 조회 · 단톡방 약속</b></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">🧠</span><strong>클로드 <em>Claude</em></strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://claude.ai" target="_blank" rel="noopener">claude.ai<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">무료</span><span class="rt-tag paid">Pro</span></div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>긴 글 다듬기 · 심층 문서 · PDF 요약</b></div>
+      </div>
+
+      <div class="rt-row" role="row">
+        <div class="rt-ai" role="cell"><span class="rt-emoji">👆</span><strong>클릭 <em>Click</em></strong></div>
+        <div class="rt-cell" role="cell" data-l="URL"><a class="rt-url" href="https://clickapp.io" target="_blank" rel="noopener">clickapp.io<span class="u-arrow">↗</span></a></div>
+        <div class="rt-cell" role="cell" data-l="요금"><span class="rt-tag free">안드로이드</span>전용</div>
+        <div class="rt-cell" role="cell" data-l="추천 역할"><b>폰 화면 직접 조작('모바일 유즈') 보조</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 실전 운영 원칙 -->
+  <section class="panel" id="sec-rules">
+    <div class="sec-hd">
+      <span class="idx">03</span>
+      <h2>따라 하기 좋은 실전 운영 원칙</h2>
+      <span class="sec-meta">초안 → 검수 → 승인</span>
+    </div>
+
+    <div class="steps" aria-label="3단계 작업 흐름">
+      <div class="step">
+        <div class="step-n">STEP 1</div>
+        <div class="step-t">초안</div>
+        <div class="step-w">역할별 AI</div>
+        <div class="step-d">맡은 역할에 맞는 AI가 먼저 결과물을 만듭니다. 여러 AI에 같은 일을 시키지 말고 역할을 나눠 주세요.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">STEP 2</div>
+        <div class="step-t">1차 검수</div>
+        <div class="step-w">메인 AI 비서</div>
+        <div class="step-d">사실·형식·누락을 점검하고, 빠진 부분은 보충하거나 다시 요청합니다. 틀린 내용·출처 없는 주장을 걸러냅니다.</div>
+      </div>
+      <div class="step is-final">
+        <div class="step-n">STEP 3</div>
+        <div class="step-t">사람 최종 승인</div>
+        <div class="step-w">나 (최종 결정)</div>
+        <div class="step-d">직접 읽고 방향·톤을 정한 뒤 게시하거나 실행합니다. <b>마지막 결정은 항상 사람이</b> 합니다.</div>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <article class="rule">
+        <h3>채널별 역할 분리 팁</h3>
+        <ul>
+          <li>한 계정에 모든 주제를 섞지 말고, <b>주제나 플랫폼별로 코너를 나누세요.</b> 예: AI 소식은 전용 계정, 일상·후기는 다른 계정.</li>
+          <li>채널마다 말투·형식·길이를 고정해 두면 어떤 AI에게 어떤 초안을 맡길지도 자연스럽게 정리됩니다.</li>
+          <li>같은 글을 여러 채널에 그대로 복사하기보다 <b>채널에 맞게 다시 쓰기</b>가 효과적입니다.</li>
+        </ul>
+      </article>
+
+      <article class="rule">
+        <h3>AI 콘텐츠 투명성 원칙</h3>
+        <ul>
+          <li><span class="tag-on">ON</span> — AI 그림 · AI 영상/나레이션 릴스는 게시 화면에서 <b>AI 레이블 ON</b></li>
+          <li><span class="tag-off">OFF</span> — 직접 그린 텍스트 카드 · 실사 사진은 OFF</li>
+          <li>플랫폼 정책은 바뀔 수 있으니 <b>게시 직전 화면에서 직접 확인</b>하고, 애매하면 ON으로 두는 편이 안전합니다.</li>
+        </ul>
+      </article>
+
+      <article class="rule">
+        <h3>반복 템플릿 금지 &amp; 나만의 한 줄 관점 <span>Avoid repetitive mass-posting</span></h3>
+        <ul>
+          <li>고정 템플릿 · 똑같은 번호 나열(1️⃣2️⃣3️⃣) 반복 금지 — <b>주제별로 구성·톤·레이아웃을 변주</b>하세요.</li>
+          <li>초안에 <b>나만의 한 줄 관점</b>을 꼭 넣으세요. 지어낸 경험은 쓰지 않고, 생각·느낌·경험은 직접 씁니다.</li>
+          <li>AI 사용 자체가 아니라 <b>반복 대량생산</b>이 문제입니다. 창작·편집 기여가 수익화의 핵심입니다.</li>
+        </ul>
+      </article>
+
+      <article class="rule">
+        <h3>워터마크 표시 참고 팁 <span>짧게</span></h3>
+        <ul>
+          <li>Google·제미나이·Flow 등은 일부 지역(한국 포함)에서 생성물에 <b>가시적 워터마크</b>를 표시합니다.</li>
+          <li>구도가 가려질 때는 <b>여백·피사체 배치를 미리 설계</b>해 워터마크 자리를 비워 두는 정도만 참고하세요.</li>
+          <li><span class="tag-warn">주의</span> — 워터마크를 숨기거나 제거하는 목적이 아닙니다. AI 생성물에는 항상 <b>AI 레이블 ON</b>.</li>
+        </ul>
+      </article>
+
+      <article class="rule">
+        <h3>무료 플랜 · 약관 확인</h3>
+        <ul>
+          <li>무료 플랜의 일일 한도와 기능은 자주 바뀝니다 — <b>각 서비스 공식 안내</b>를 기준으로 확인하세요.</li>
+          <li>계정 연결은 <b>공식 사이트·공식 앱 경로</b>로만 진행하고, 출처 없는 자동화 도구는 쓰지 마세요.</li>
+          <li>유료는 <b>매일 반복해서 쓰는 역할 하나부터</b> 올리는 것이 가장 경제적입니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 일일 루틴 예시 -->
+  <section class="panel" id="sec-routine">
+    <div class="sec-hd">
+      <span class="idx">04</span>
+      <h2>일일 루틴 예시</h2>
+      <span class="sec-meta">아침 · 점심 · 저녁 · 밤</span>
+    </div>
+
+    <div class="routine-strip" aria-label="일일 루틴 예시">
+      <div class="routine-item">
+        <span class="routine-time">08:00 아침</span>
+        <span class="routine-title">아침 뉴스</span>
+        <span class="routine-desc">메인 AI 비서가 밤사이 뉴스·메일을 3줄로 요약 → 퍼플렉시티로 출처 확인 → 제미나이로 카드뉴스 초안. <b>사람이 읽고 승인</b>.</span>
+        <div class="who-row"><span class="who who-main">비서</span><span class="who who-pplx">퍼플렉시티</span><span class="who who-gem">제미나이</span><span class="who who-you">사람</span></div>
+      </div>
+      <div class="routine-item">
+        <span class="routine-time">12:00 점심</span>
+        <span class="routine-title">점심 프롬프트</span>
+        <span class="routine-desc">ChatGPT·제미나이가 오늘의 프롬프트·팁 초안 작성 → 메인 AI 비서가 1차 검수 → <b>복사용 텍스트</b>로 정리해 게시 직전에 승인.</span>
+        <div class="who-row"><span class="who who-gpt">ChatGPT</span><span class="who who-gem">제미나이</span><span class="who who-main">비서</span><span class="who who-you">사람</span></div>
+      </div>
+      <div class="routine-item">
+        <span class="routine-time">18:30 저녁</span>
+        <span class="routine-title">저녁 숏폼</span>
+        <span class="routine-desc">뮤즈로 세로형 릴스 초안, 필요하면 Google Flow로 보조 컷 → 메인 AI 비서 검수 → 사람 승인 후 게시. <b>AI 레이블 ON</b>.</span>
+        <div class="who-row"><span class="who who-muse">뮤즈</span><span class="who who-flow">Flow</span><span class="who who-main">비서</span><span class="who who-you">사람</span></div>
+      </div>
+      <div class="routine-item">
+        <span class="routine-time">21:30 밤</span>
+        <span class="routine-title">밤 점검</span>
+        <span class="routine-desc">오늘 예약 작업이 성공했는지 확인 → 댓글·DM·누락분 체크 → 내일 예약과 일정 점검. <b>잘된 건 그대로, 빠진 건 보충</b>.</span>
+        <div class="who-row"><span class="who who-main">비서</span><span class="who who-you">사람</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 공유 & 북마크 -->
+  <section class="panel" id="sec-share">
+    <div class="sec-hd">
+      <span class="idx">05</span>
+      <h2>공유 &amp; 북마크</h2>
+      <span class="sec-meta">저장해 두고 다시 보기</span>
+    </div>
+
+    <p class="share-desc">이 페이지를 <b>북마크</b>해 두고, AI 팀을 꾸릴 때마다 다시 열어 보세요. 주변에 AI 활용에 관심 있는 분이 있다면 <b>링크를 공유</b>해 주셔도 좋아요.</p>
+
+    <a class="cta" href="https://www.instagram.com/ai_new_0903/" target="_blank" rel="noopener">
+      <span class="txt">
+        <span class="t-main">더 많은 AI 활용 팁은 인스타그램 @ai_new_0903</span>
+        <span class="t-sub">AI 소식 · 프롬프트 · 무료 도구를 매일 정리해 올려요</span>
+      </span>
+      <span class="goto">팔로우 ↗</span>
+    </a>
+
+    <button type="button" class="copy-btn" id="copyLink">🔗 페이지 링크 복사</button>
+  </section>
+
+  <div class="foot-note">
+    <span class="fn-line">© <span id="yearLabel">2026</span> · 출처 인스타그램 <a href="https://www.instagram.com/ai_new_0903/" target="_blank" rel="noopener">@ai_new_0903</a></span>
+    <span class="fn-line">무료·유료 플랜과 기능은 각 서비스 공식 안내 기준이며 변경될 수 있습니다.</span>
+    <span class="fn-line">이 페이지는 어떤 서비스와도 제휴 관계가 없습니다.</span>
+  </div>
+
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('copyLink');
+  var year = document.getElementById('yearLabel');
+  if (year) year.textContent = String(new Date().getFullYear());
+  if (!btn) return;
+  var label = btn.textContent;
+  function done(ok) {
+    btn.textContent = ok ? '✓ 링크를 복사했어요' : '주소창의 주소를 복사해 주세요';
+    setTimeout(function () { btn.textContent = label; }, 2000);
+  }
+  btn.addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+})();
+</script>
+</body>
+</html>
